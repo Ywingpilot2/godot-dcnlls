@@ -1,0 +1,174 @@
+[gd_scene format=3 uid="uid://cannp3525nnje"]
+
+[ext_resource type="Script" uid="uid://j3374s560o13" path="res://addons/dcnlls/Src/Editor/EntityNode.cs" id="1_ae3bs"]
+[ext_resource type="Texture2D" uid="uid://tfu1w3xl3x3s" path="res://addons/dcnlls/Data/Icons/Networked.png" id="2_78822"]
+[ext_resource type="Texture2D" uid="uid://b6u3y5mhocs63" path="res://addons/dcnlls/Data/Icons/Client.png" id="3_gs18w"]
+[ext_resource type="Texture2D" uid="uid://cqe7mq4lhd1qj" path="res://addons/dcnlls/Data/Icons/Server.png" id="4_k1nmf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7xdt"]
+bg_color = Color(0.7607843, 0.7607843, 0.7607843, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_78822"]
+bg_color = Color(0.7607843, 0.7607843, 0.7607843, 1)
+border_width_left = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.83, 0.7968, 0.498, 1)
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+corner_detail = 2
+expand_margin_left = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ae3bs"]
+content_margin_left = 9.0
+bg_color = Color(0.24705882, 0.24705882, 0.24705882, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_detail = 2
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j4w1t"]
+content_margin_left = 9.0
+bg_color = Color(0.24705882, 0.24705882, 0.24705882, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_color = Color(0.83137256, 0.79607844, 0.49803922, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_detail = 2
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_ae3bs"]
+font_size = 18
+
+[sub_resource type="LabelSettings" id="LabelSettings_j4w1t"]
+font_size = 8
+font_color = Color(0.66, 0.66, 0.66, 1)
+
+[node name="BlueprintNode" type="GraphNode" unique_id=1613464484 node_paths=PackedStringArray("PortTemplate", "HeaderTemplate", "TitleLabel", "DescriptionLabel", "NetworkedIcon", "ClientIcon", "ServerIcon")]
+custom_minimum_size = Vector2(202, 46)
+offset_right = 202.0
+offset_bottom = 62.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_p7xdt")
+theme_override_styles/panel_selected = SubResource("StyleBoxFlat_78822")
+theme_override_styles/titlebar = SubResource("StyleBoxFlat_ae3bs")
+theme_override_styles/titlebar_selected = SubResource("StyleBoxFlat_j4w1t")
+title = "BaseEntity"
+slot/0/left_enabled = false
+slot/0/left_type = 0
+slot/0/left_color = Color(1, 1, 1, 1)
+slot/0/left_icon = null
+slot/0/right_enabled = false
+slot/0/right_type = 0
+slot/0/right_color = Color(1, 1, 1, 1)
+slot/0/right_icon = null
+slot/0/draw_stylebox = true
+slot/1/left_enabled = false
+slot/1/left_type = 0
+slot/1/left_color = Color(1, 1, 1, 1)
+slot/1/left_icon = null
+slot/1/right_enabled = false
+slot/1/right_type = 0
+slot/1/right_color = Color(1, 1, 1, 1)
+slot/1/right_icon = null
+slot/1/draw_stylebox = true
+script = ExtResource("1_ae3bs")
+PortTemplate = NodePath("HBox")
+EventColor = Color(0.972549, 0.972549, 0.972549, 1)
+PropertyColor = Color(0.37254903, 0.8509804, 0.37254903, 1)
+HeaderTemplate = NodePath("MarginContainer")
+TitleLabel = NodePath("MarginContainer/HBoxContainer/VBoxContainer/Title")
+DescriptionLabel = NodePath("MarginContainer/HBoxContainer/VBoxContainer/Description")
+InactiveIconColor = Color(0.34901962, 0.34901962, 0.34901962, 1)
+ActiveIconColor = Color(0.83137256, 0.79607844, 0.49803922, 1)
+NetworkedIcon = NodePath("MarginContainer/HBoxContainer/MarginContainer/HBoxContainer/NetworkedRect")
+ClientIcon = NodePath("MarginContainer/HBoxContainer/MarginContainer/HBoxContainer/ClientRect")
+ServerIcon = NodePath("MarginContainer/HBoxContainer/MarginContainer/HBoxContainer/ServerRect")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1281288308]
+layout_mode = 2
+theme_override_constants/margin_left = -3
+theme_override_constants/margin_right = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=602925265]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1128324171]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -10
+
+[node name="Title" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1748154144]
+layout_mode = 2
+text = "BaseEntity"
+label_settings = SubResource("LabelSettings_ae3bs")
+
+[node name="Description" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=224482318]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Hello"
+label_settings = SubResource("LabelSettings_j4w1t")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer" unique_id=765439730]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/MarginContainer" unique_id=964127320]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="NetworkedRect" type="TextureRect" parent="MarginContainer/HBoxContainer/MarginContainer/HBoxContainer" unique_id=2091189762]
+modulate = Color(0.35, 0.35, 0.35, 1)
+texture_filter = 1
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture = ExtResource("2_78822")
+stretch_mode = 4
+
+[node name="ClientRect" type="TextureRect" parent="MarginContainer/HBoxContainer/MarginContainer/HBoxContainer" unique_id=173491353]
+modulate = Color(0.34901962, 0.34901962, 0.34901962, 1)
+texture_filter = 1
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture = ExtResource("3_gs18w")
+stretch_mode = 4
+
+[node name="ServerRect" type="TextureRect" parent="MarginContainer/HBoxContainer/MarginContainer/HBoxContainer" unique_id=339968261]
+modulate = Color(0.34901962, 0.34901962, 0.34901962, 1)
+texture_filter = 1
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("4_k1nmf")
+stretch_mode = 4
+
+[node name="HBox" type="HBoxContainer" parent="." unique_id=1318478288]
+layout_mode = 2
+
+[node name="InPort" type="Label" parent="HBox" unique_id=1866395113]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_colors/font_color = Color(0.09, 0.09, 0.09, 1)
+text = "In Port"
+
+[node name="OutPort" type="Label" parent="HBox" unique_id=377880990]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_colors/font_color = Color(0.09, 0.09, 0.09, 1)
+text = "Out Port"
+horizontal_alignment = 2

@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://w0g1m5w2tjh2"]
+
+[ext_resource type="Script" uid="uid://dq81e21ms58cm" path="res://addons/dcnlls/Src/Developer/DevConsoleControl.cs" id="1_uqh8g"]
+[ext_resource type="Script" uid="uid://bolc0sdj3ijtg" path="res://addons/dcnlls/Src/Logic/Monitors/ConsoleMessageListener.cs" id="2_dltev"]
+[ext_resource type="Script" uid="uid://8e2m3ad5ay2e" path="res://addons/dcnlls/Src/Controls/LineEditSpecific.cs" id="3_dltev"]
+[ext_resource type="Script" uid="uid://btknh5vte2q6l" path="res://addons/dcnlls/Src/Developer/DevConsoleSuggestor.cs" id="4_dltev"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dltev"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.12, 0.12, 0.12, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dltev"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=191747458]
+layer = 100
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=209002247]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 828.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+
+[node name="DevConsoleControl" type="Panel" parent="MarginContainer" unique_id=739004482 node_paths=PackedStringArray("DeveloperConsoleLabel", "TextBox")]
+layout_mode = 2
+script = ExtResource("1_uqh8g")
+DeveloperConsoleLabel = NodePath("VBoxContainer/RichTextLabel")
+TextBox = NodePath("VBoxContainer/LineEdit")
+
+[node name="ConsoleMessageListener" type="Node" parent="MarginContainer/DevConsoleControl" unique_id=316458349]
+script = ExtResource("2_dltev")
+metadata/_custom_type_script = "uid://bolc0sdj3ijtg"
+
+[node name="Panel" type="PanelContainer" parent="MarginContainer/DevConsoleControl" unique_id=1560115824 node_paths=PackedStringArray("LineEdit", "Label")]
+z_index = 1
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 75.0
+offset_top = -168.0
+offset_right = 764.0
+offset_bottom = -83.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dltev")
+script = ExtResource("4_dltev")
+LineEdit = NodePath("../VBoxContainer/LineEdit")
+Label = NodePath("MarginContainer/RichTextLabel")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/DevConsoleControl/Panel" unique_id=1247231533]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/DevConsoleControl/Panel/MarginContainer" unique_id=1436855715]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 45
+theme_override_font_sizes/bold_font_size = 45
+theme_override_font_sizes/bold_italics_font_size = 45
+theme_override_font_sizes/italics_font_size = 45
+theme_override_font_sizes/mono_font_size = 45
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/DevConsoleControl" unique_id=1141188631]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/DevConsoleControl/VBoxContainer" unique_id=1915351393]
+layout_mode = 2
+size_flags_vertical = 3
+focus_mode = 2
+mouse_default_cursor_shape = 1
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+bbcode_enabled = true
+scroll_following = true
+selection_enabled = true
+
+[node name="LineEdit" type="LineEdit" parent="MarginContainer/DevConsoleControl/VBoxContainer" unique_id=1421153322]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+theme_override_constants/caret_width = 4
+theme_override_font_sizes/font_size = 45
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dltev")
+placeholder_text = "Command"
+keep_editing_on_text_submit = true
+caret_blink = true
+script = ExtResource("3_dltev")
+BlackList = PackedStringArray("`", "~")
+metadata/_custom_type_script = "uid://8e2m3ad5ay2e"
+
+[connection signal="OnConsolePrinted" from="MarginContainer/DevConsoleControl/ConsoleMessageListener" to="MarginContainer/DevConsoleControl/VBoxContainer/RichTextLabel" method="append_text"]
+[connection signal="OnConsolePrinted" from="MarginContainer/DevConsoleControl/ConsoleMessageListener" to="MarginContainer/DevConsoleControl/VBoxContainer/RichTextLabel" method="newline" unbinds=1]

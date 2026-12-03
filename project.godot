@@ -1,0 +1,37 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
+[application]
+
+config/name="DCNLLS"
+config/features=PackedStringArray("4.7", "C#", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+GameRootSingleton="*uid://4qpekhksfuvu"
+RaycasterSingleton="*uid://cpc2ol346gbyo"
+DeveloperConsoleSingleton="*uid://cgvxj8j358wmt"
+NutSingleton="*uid://u2y3bjomi0be"
+LobbySingleton="*uid://3vcvhkd5qpgk"
+ProfileOptionsSingleton="*uid://df5266bdxj3wq"
+CursorManagerSingleton="*uid://cadcd60tft7tn"
+
+[dotnet]
+
+project/assembly_name="DCNLLS"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/dcnlls/plugin.cfg")

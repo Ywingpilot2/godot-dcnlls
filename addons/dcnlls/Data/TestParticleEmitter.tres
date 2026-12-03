@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ParticleEmitter" format=3 uid="uid://d0vj25vhvp8ra"]
+
+[ext_resource type="Script" uid="uid://2bk2gor6jyfe" path="res://addons/dcnlls/Src/Logic/Effects/ParticleEmitter.cs" id="1_pfigp"]
+[ext_resource type="Material" uid="uid://djio5ydkbhkbp" path="res://addons/dcnlls/Data/TestParticleProcessMaterial.tres" id="1_yeawg"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_otlrq"]
+
+[resource]
+script = ExtResource("1_pfigp")
+Amount = 12
+ParticleLifeTime = 4.0
+OneShot = true
+ParticleExplosivenessRatio = 0.5
+AabbSize = Vector3(5, 5, 5)
+ProcessMaterial = ExtResource("1_yeawg")
+DrawPasses = Array[Mesh]([SubResource("SphereMesh_otlrq")])
+metadata/_custom_type_script = "uid://2bk2gor6jyfe"

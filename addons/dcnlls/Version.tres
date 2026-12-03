@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Version" format=3 uid="uid://dotofjhbuiylc"]
+
+[ext_resource type="Script" uid="uid://bkhobxx6em86n" path="res://addons/dcnlls/Src/VersionControl/Version.cs" id="1_bdlm4"]
+
+[resource]
+script = ExtResource("1_bdlm4")
+Kind = 2
+Tag = "EDITOR"
+CommitHash = "000000"
+CommitMessage = "EDITOR"
+CurrentBranch = "EDITOR"
+metadata/_custom_type_script = "uid://bkhobxx6em86n"

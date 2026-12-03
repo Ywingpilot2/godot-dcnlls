@@ -1,0 +1,303 @@
+[gd_resource type="Resource" script_class="EffectBlueprint" format=3 uid="uid://e4rl7bl4yevj"]
+
+[ext_resource type="Script" uid="uid://cvvn40maj3ai4" path="res://addons/dcnlls/Src/Logic/Blueprints/Transient/CommentNodeTransientData.cs" id="1_a32wo"]
+[ext_resource type="Script" uid="uid://wdogxpxv020w" path="res://addons/dcnlls/Src/Logic/Blueprints/Connections/EventConnection.cs" id="2_1upvx"]
+[ext_resource type="Script" uid="uid://bmvdkp38gliof" path="res://addons/dcnlls/Src/Logic/Blueprints/Interface/InterfaceEvent.cs" id="2_myanq"]
+[ext_resource type="Script" uid="uid://dur633ohgiqvi" path="res://addons/dcnlls/Src/Logic/Blueprints/Interface/InterfaceProperty.cs" id="3_1upvx"]
+[ext_resource type="Script" uid="uid://dypfrbhf8atmi" path="res://addons/dcnlls/Src/Logic/Blueprints/Transient/TransientNodeData.cs" id="4_vt2yd"]
+[ext_resource type="Script" uid="uid://xfpcak82ry28" path="res://addons/dcnlls/Src/Logic/Blueprints/Interface/InterfaceItem.cs" id="5_otlrq"]
+[ext_resource type="Script" uid="uid://dg8hd2wb2kvm" path="res://addons/dcnlls/Src/Logic/Blueprints/Entities/InterfaceEntity.cs" id="6_l88up"]
+[ext_resource type="Script" uid="uid://bjriock3vn0l1" path="res://addons/dcnlls/Src/Logic/Blueprints/EffectBlueprint.cs" id="7_n5mll"]
+[ext_resource type="Resource" uid="uid://d0vj25vhvp8ra" path="res://addons/dcnlls/Data/TestParticleEmitter.tres" id="8_otlrq"]
+[ext_resource type="Script" uid="uid://cfd6o0r5pd4h8" path="res://addons/dcnlls/Src/Logic/Blueprints/Entities/Spatial/Effects/ParticleEmitterReferenceEntity.cs" id="8_vt2yd"]
+[ext_resource type="Script" uid="uid://bnqtqcmyk6b8j" path="res://addons/dcnlls/Src/Logic/Blueprints/Entities/Developer/PrinterEntity.cs" id="10_otlrq"]
+[ext_resource type="Script" uid="uid://b0byd6yo636cq" path="res://addons/dcnlls/Src/Logic/Blueprints/Entities/Spatial/Effects/TracerEffectEntity.cs" id="11_l88up"]
+[ext_resource type="Script" uid="uid://c1xiume4jpdkc" path="res://addons/dcnlls/Src/Logic/Blueprints/Connections/PropertyConnection.cs" id="12_n5mll"]
+[ext_resource type="Script" uid="uid://bejbu8085o1xl" path="res://addons/dcnlls/Src/Logic/Blueprints/Entities/Values/Handling/ToGlobalTransformEntity.cs" id="12_uoof0"]
+[ext_resource type="Script" uid="uid://cnh0nogy4tuss" path="res://addons/dcnlls/Src/Logic/Blueprints/Entities/Logic/DelayEntity.cs" id="13_4uxql"]
+[ext_resource type="Script" uid="uid://d13yt3pyl0ppt" path="res://addons/dcnlls/Src/Logic/Blueprints/Entities/Spatial/Visual/PointLightEntity.cs" id="14_5is44"]
+[ext_resource type="Script" uid="uid://ps78mwxbw8vi" path="res://addons/dcnlls/Src/Logic/Blueprints/Entities/Values/BoolEntity.cs" id="15_0bas4"]
+
+[sub_resource type="Resource" id="Resource_otlrq"]
+script = ExtResource("2_1upvx")
+SourceId = 1271180611
+TargetId = 3737561002
+SourceName = "Play"
+TargetName = "StartEmitting"
+
+[sub_resource type="Resource" id="Resource_vt2yd"]
+script = ExtResource("2_1upvx")
+SourceId = 1271180611
+TargetId = 3737561002
+SourceName = "Stop"
+TargetName = "StopEmitting"
+
+[sub_resource type="Resource" id="Resource_bn08c"]
+script = ExtResource("2_1upvx")
+SourceId = 3737561002
+TargetId = 2113978511
+SourceName = "Finished"
+TargetName = "Print"
+
+[sub_resource type="Resource" id="Resource_jqxf4"]
+script = ExtResource("2_1upvx")
+SourceId = 3211196301
+TargetId = 1271180611
+SourceName = "Finished"
+TargetName = "Finished"
+
+[sub_resource type="Resource" id="Resource_pchm5"]
+script = ExtResource("2_1upvx")
+SourceId = 3737561002
+TargetId = 3211196301
+SourceName = "Finished"
+TargetName = "In"
+
+[sub_resource type="Resource" id="Resource_eis1d"]
+script = ExtResource("2_1upvx")
+SourceId = 1347524515
+TargetId = 1497182568
+SourceName = "Out"
+TargetName = "Print"
+
+[sub_resource type="Resource" id="Resource_d7wqf"]
+script = ExtResource("2_1upvx")
+SourceId = 1347524515
+TargetId = 3936799235
+SourceName = "Out"
+TargetName = "In"
+
+[sub_resource type="Resource" id="Resource_glpnl"]
+script = ExtResource("2_1upvx")
+SourceId = 3936799235
+TargetId = 4239926549
+SourceName = "Out"
+TargetName = "Flip"
+
+[sub_resource type="Resource" id="Resource_2mq54"]
+script = ExtResource("2_1upvx")
+SourceId = 1347524515
+TargetId = 4239926549
+SourceName = "Out"
+TargetName = "SetTrue"
+
+[sub_resource type="Resource" id="Resource_ck7fd"]
+script = ExtResource("2_1upvx")
+SourceId = 3936799235
+TargetId = 3936799235
+SourceName = "Out"
+TargetName = "Restart"
+
+[sub_resource type="Resource" id="Resource_rfshp"]
+script = ExtResource("2_1upvx")
+SourceId = 3737561002
+TargetId = 1347524515
+SourceName = "Started"
+TargetName = "In"
+
+[sub_resource type="Resource" id="Resource_uoof0"]
+script = ExtResource("4_vt2yd")
+Position = Vector2(95.05843, 167.73212)
+
+[sub_resource type="Resource" id="Resource_i7wj3"]
+script = ExtResource("5_otlrq")
+InterfaceName = &"Play"
+Kind = 2
+DefaultValue = null
+TransientData = SubResource("Resource_uoof0")
+
+[sub_resource type="Resource" id="Resource_4uxql"]
+script = ExtResource("4_vt2yd")
+Position = Vector2(91.992035, 225.31804)
+
+[sub_resource type="Resource" id="Resource_5is44"]
+script = ExtResource("5_otlrq")
+InterfaceName = &"Stop"
+Kind = 2
+DefaultValue = null
+TransientData = SubResource("Resource_4uxql")
+
+[sub_resource type="Resource" id="Resource_ddxoj"]
+script = ExtResource("4_vt2yd")
+Position = Vector2(1574.4199, -109.682976)
+
+[sub_resource type="Resource" id="Resource_sb65o"]
+script = ExtResource("5_otlrq")
+InterfaceName = &"Finished"
+Kind = 2
+Direction = 1
+DefaultValue = null
+TransientData = SubResource("Resource_ddxoj")
+
+[sub_resource type="Resource" id="Resource_0ogwi"]
+script = ExtResource("4_vt2yd")
+Position = Vector2(217.35631, -68.68717)
+
+[sub_resource type="Resource" id="Resource_45v4s"]
+script = ExtResource("5_otlrq")
+InterfaceName = &"TracerEndPos"
+DefaultValue = Vector3(0, 0, 10)
+TransientData = SubResource("Resource_0ogwi")
+
+[sub_resource type="Resource" id="Resource_fw3l0"]
+script = ExtResource("4_vt2yd")
+
+[sub_resource type="Resource" id="Resource_0bas4"]
+script = ExtResource("6_l88up")
+InterfaceItems = [SubResource("Resource_i7wj3"), SubResource("Resource_5is44"), SubResource("Resource_sb65o"), SubResource("Resource_45v4s")]
+Realm = 2
+Flags = 1
+TransientData = SubResource("Resource_fw3l0")
+Identifier = 1271180611
+
+[sub_resource type="Resource" id="Resource_n5mll"]
+script = ExtResource("4_vt2yd")
+Position = Vector2(276.65686, 32.576923)
+
+[sub_resource type="Resource" id="Resource_ehit2"]
+script = ExtResource("8_vt2yd")
+ParticleEmitter = ExtResource("8_otlrq")
+Scale = Vector3(1, 1, 1)
+Flags = 1
+TransientData = SubResource("Resource_n5mll")
+Identifier = 3737561002
+
+[sub_resource type="Resource" id="Resource_l88up"]
+script = ExtResource("4_vt2yd")
+Position = Vector2(828.9147, 354.43823)
+
+[sub_resource type="Resource" id="Resource_fqrxu"]
+script = ExtResource("10_otlrq")
+Message = "Particle Emitter Finished!"
+Flags = 1
+TransientData = SubResource("Resource_l88up")
+Identifier = 2113978511
+
+[sub_resource type="BoxMesh" id="BoxMesh_2hov2"]
+
+[sub_resource type="Resource" id="Resource_ywo7l"]
+script = ExtResource("4_vt2yd")
+Position = Vector2(1079.8256, -129.97513)
+
+[sub_resource type="Resource" id="Resource_pp8xa"]
+script = ExtResource("11_l88up")
+Mesh = SubResource("BoxMesh_2hov2")
+Scale = Vector3(1, 1, 1)
+Flags = 5
+TransientData = SubResource("Resource_ywo7l")
+Identifier = 3211196301
+
+[sub_resource type="Resource" id="Resource_eis2i"]
+script = ExtResource("4_vt2yd")
+Position = Vector2(446.4269, -109.87354)
+
+[sub_resource type="Resource" id="Resource_4ntu0"]
+script = ExtResource("12_uoof0")
+Scale = Vector3(1, 1, 1)
+Flags = 4
+TransientData = SubResource("Resource_eis2i")
+Identifier = 4273954827
+
+[sub_resource type="Resource" id="Resource_ccrej"]
+script = ExtResource("4_vt2yd")
+Position = Vector2(892.5711, 96.05548)
+
+[sub_resource type="Resource" id="Resource_jlvau"]
+script = ExtResource("13_4uxql")
+ProcessCallback = 1
+Flags = 1
+TransientData = SubResource("Resource_ccrej")
+Identifier = 1347524515
+
+[sub_resource type="Resource" id="Resource_mjinl"]
+script = ExtResource("4_vt2yd")
+Position = Vector2(1881.4866, -3.7166283)
+
+[sub_resource type="Resource" id="Resource_3p5ap"]
+script = ExtResource("14_5is44")
+Color = Color(1, 0.3548333, 0.20999998, 1)
+Energy = 5.0
+IndirectEnergy = 3.0
+VolumetricFogEnergy = 8.0
+Size = 0.5
+ShadowEnabled = true
+Visible = false
+Scale = Vector3(1, 1, 1)
+Flags = 4
+TransientData = SubResource("Resource_mjinl")
+Identifier = 2807875825
+
+[sub_resource type="Resource" id="Resource_2vf4n"]
+script = ExtResource("4_vt2yd")
+Position = Vector2(1361.3971, 340.07327)
+
+[sub_resource type="Resource" id="Resource_osb3b"]
+script = ExtResource("10_otlrq")
+Message = "Point Light Blinking!"
+Flags = 1
+TransientData = SubResource("Resource_2vf4n")
+Identifier = 1497182568
+
+[sub_resource type="Resource" id="Resource_7wive"]
+script = ExtResource("4_vt2yd")
+Position = Vector2(1363.409, 134.5652)
+
+[sub_resource type="Resource" id="Resource_rw7as"]
+script = ExtResource("13_4uxql")
+ProcessCallback = 1
+Flags = 1
+TransientData = SubResource("Resource_7wive")
+Identifier = 3936799235
+
+[sub_resource type="Resource" id="Resource_opgms"]
+script = ExtResource("4_vt2yd")
+Position = Vector2(1593.6824, -11.379867)
+
+[sub_resource type="Resource" id="Resource_p4c80"]
+script = ExtResource("15_0bas4")
+Flags = 1
+TransientData = SubResource("Resource_opgms")
+Identifier = 4239926549
+
+[sub_resource type="Resource" id="Resource_v22bv"]
+script = ExtResource("12_n5mll")
+SourceId = 1271180611
+TargetId = 4273954827
+SourceName = "TracerEndPos"
+TargetName = "InPos"
+
+[sub_resource type="Resource" id="Resource_g8hgx"]
+script = ExtResource("12_n5mll")
+SourceId = 4273954827
+TargetId = 3211196301
+SourceName = "OutPos"
+TargetName = "EndPoint"
+
+[sub_resource type="Resource" id="Resource_xcbfx"]
+script = ExtResource("12_n5mll")
+SourceId = 4239926549
+TargetId = 2807875825
+SourceName = "Value"
+TargetName = "Visible"
+
+[sub_resource type="Resource" id="Resource_53vvc"]
+script = ExtResource("12_n5mll")
+SourceId = 3211196301
+TargetId = 2807875825
+SourceName = "GlobalTransform"
+TargetName = "GlobalTransform"
+
+[sub_resource type="Resource" id="Resource_6r74u"]
+script = ExtResource("4_vt2yd")
+Position = Vector2(601.9546, -62.490906)
+Zoom = 0.60322154
+
+[resource]
+script = ExtResource("7_n5mll")
+PropertyConnections = [SubResource("Resource_v22bv"), SubResource("Resource_g8hgx"), SubResource("Resource_xcbfx"), SubResource("Resource_53vvc")]
+EventConnections = [SubResource("Resource_otlrq"), SubResource("Resource_vt2yd"), SubResource("Resource_bn08c"), SubResource("Resource_jqxf4"), SubResource("Resource_pchm5"), SubResource("Resource_eis1d"), SubResource("Resource_d7wqf"), SubResource("Resource_glpnl"), SubResource("Resource_2mq54"), SubResource("Resource_ck7fd"), SubResource("Resource_rfshp")]
+InterfaceEntity = SubResource("Resource_0bas4")
+Objects = [SubResource("Resource_ehit2"), SubResource("Resource_fqrxu"), SubResource("Resource_pp8xa"), SubResource("Resource_4ntu0"), SubResource("Resource_jlvau"), SubResource("Resource_3p5ap"), SubResource("Resource_osb3b"), SubResource("Resource_rw7as"), SubResource("Resource_p4c80")]
+TransientData = SubResource("Resource_6r74u")
+Identifier = 1804995318
+metadata/_custom_type_script = "uid://bjriock3vn0l1"

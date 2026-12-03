@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="SpatialBlueprint" format=3 uid="uid://k7r7aytbpghk"]
+
+[ext_resource type="Script" uid="uid://cvvn40maj3ai4" path="res://addons/dcnlls/Src/Logic/Blueprints/Transient/CommentNodeTransientData.cs" id="1_dvrnd"]
+[ext_resource type="Script" uid="uid://bmvdkp38gliof" path="res://addons/dcnlls/Src/Logic/Blueprints/Interface/InterfaceEvent.cs" id="2_8u6wb"]
+[ext_resource type="Script" uid="uid://wdogxpxv020w" path="res://addons/dcnlls/Src/Logic/Blueprints/Connections/EventConnection.cs" id="2_jxos1"]
+[ext_resource type="Script" uid="uid://dur633ohgiqvi" path="res://addons/dcnlls/Src/Logic/Blueprints/Interface/InterfaceProperty.cs" id="3_bfw7v"]
+[ext_resource type="Script" uid="uid://dypfrbhf8atmi" path="res://addons/dcnlls/Src/Logic/Blueprints/Transient/TransientNodeData.cs" id="4_jxos1"]
+[ext_resource type="Script" uid="uid://dg8hd2wb2kvm" path="res://addons/dcnlls/Src/Logic/Blueprints/Entities/InterfaceEntity.cs" id="5_bxrx0"]
+[ext_resource type="Script" uid="uid://byq4lhu0c6ku4" path="res://addons/dcnlls/Src/Logic/Blueprints/SpatialBlueprint.cs" id="6_4n6dq"]
+[ext_resource type="Script" uid="uid://nfd67p2q2ejl" path="res://addons/dcnlls/Src/Logic/Blueprints/Entities/Logic/Reference/EffectBlueprintSpawnerEntity.cs" id="6_8u6wb"]
+[ext_resource type="Script" uid="uid://xfpcak82ry28" path="res://addons/dcnlls/Src/Logic/Blueprints/Interface/InterfaceItem.cs" id="6_bxrx0"]
+[ext_resource type="Resource" uid="uid://e4rl7bl4yevj" path="res://addons/dcnlls/Data/TestEffectBlueprint.tres" id="8_4n6dq"]
+[ext_resource type="Script" uid="uid://c1xiume4jpdkc" path="res://addons/dcnlls/Src/Logic/Blueprints/Connections/PropertyConnection.cs" id="9_bxrx0"]
+
+[sub_resource type="Resource" id="Resource_4n6dq"]
+script = ExtResource("2_jxos1")
+SourceId = 4293879288
+TargetId = 2695791536
+SourceName = "Play"
+TargetName = "Spawn"
+
+[sub_resource type="Resource" id="Resource_jg80e"]
+script = ExtResource("4_jxos1")
+Position = Vector2(154.45343, 273.75388)
+
+[sub_resource type="Resource" id="Resource_ic8bf"]
+script = ExtResource("6_bxrx0")
+InterfaceName = &"Play"
+Kind = 2
+DefaultValue = null
+TransientData = SubResource("Resource_jg80e")
+
+[sub_resource type="Resource" id="Resource_ulvr6"]
+script = ExtResource("4_jxos1")
+Position = Vector2(165.4863, 216.58385)
+
+[sub_resource type="Resource" id="Resource_4q8or"]
+script = ExtResource("6_bxrx0")
+InterfaceName = &"OverridePos"
+DefaultValue = Vector3(0, 0, -10)
+TransientData = SubResource("Resource_ulvr6")
+
+[sub_resource type="Resource" id="Resource_d1cu2"]
+script = ExtResource("4_jxos1")
+
+[sub_resource type="Resource" id="Resource_hmt0o"]
+script = ExtResource("5_bxrx0")
+InterfaceItems = [SubResource("Resource_ic8bf"), SubResource("Resource_4q8or")]
+Realm = 2
+TransientData = SubResource("Resource_d1cu2")
+Identifier = 4293879288
+
+[sub_resource type="Resource" id="Resource_bfw7v"]
+script = ExtResource("4_jxos1")
+Position = Vector2(429.86505, 179.16885)
+
+[sub_resource type="Resource" id="Resource_jxos1"]
+script = ExtResource("6_8u6wb")
+SourceBlueprint = ExtResource("8_4n6dq")
+Scale = Vector3(1, 1, 1)
+Flags = 5
+TransientData = SubResource("Resource_bfw7v")
+Identifier = 2695791536
+
+[sub_resource type="Resource" id="Resource_seumf"]
+script = ExtResource("9_bxrx0")
+SourceId = 4293879288
+TargetId = 2695791536
+SourceName = "OverridePos"
+TargetName = "TracerEndPos"
+
+[sub_resource type="Resource" id="Resource_3knad"]
+script = ExtResource("4_jxos1")
+Position = Vector2(-27.64325, -261.2138)
+Zoom = 0.8028879
+
+[resource]
+script = ExtResource("6_4n6dq")
+PropertyConnections = [SubResource("Resource_seumf")]
+EventConnections = [SubResource("Resource_4n6dq")]
+InterfaceEntity = SubResource("Resource_hmt0o")
+Objects = [SubResource("Resource_jxos1")]
+TransientData = SubResource("Resource_3knad")
+Identifier = 2995534387
+metadata/_custom_type_script = "uid://byq4lhu0c6ku4"

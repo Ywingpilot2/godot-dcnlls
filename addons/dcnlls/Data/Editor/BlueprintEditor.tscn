@@ -1,0 +1,179 @@
+[gd_scene format=3 uid="uid://dd1pjnqero8ol"]
+
+[ext_resource type="Script" uid="uid://chtriolpr77rg" path="res://addons/dcnlls/Src/Editor/BlueprintGraphEditor.cs" id="1_1pbds"]
+[ext_resource type="Script" uid="uid://cc03uxvle63gi" path="res://addons/dcnlls/Src/Editor/BlueprintEditor.cs" id="1_ep150"]
+[ext_resource type="Texture2D" uid="uid://o8yfwm5fhihm" path="res://addons/dcnlls/Data/Icons/Load.svg" id="2_8cyih"]
+[ext_resource type="PackedScene" uid="uid://cannp3525nnje" path="res://addons/dcnlls/Data/Editor/BlueprintNode.tscn" id="2_152u6"]
+[ext_resource type="Texture2D" uid="uid://nmcjv4365xh5" path="res://addons/dcnlls/Data/Icons/Save.svg" id="3_k4eq0"]
+[ext_resource type="PackedScene" uid="uid://df2i30y5c2qg0" path="res://addons/dcnlls/Data/Editor/InterfaceNode.tscn" id="6_bfk72"]
+[ext_resource type="PackedScene" uid="uid://d4gy75p3ya5tf" path="res://addons/dcnlls/Data/Editor/RedirectNode.tscn" id="7_v7kq3"]
+[ext_resource type="PackedScene" uid="uid://c0qqqrdgf1b1e" path="res://addons/dcnlls/Data/Editor/CommentNode.tscn" id="8_4fgf3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_152u6"]
+bg_color = Color(0.27058825, 0.27058825, 0.27058825, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ep150"]
+bg_color = Color(0.12, 0.12, 0.12, 1)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_k4eq0"]
+color = Color(0.12156863, 0.12156863, 0.12156863, 1)
+thickness = 2
+vertical = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4fgf3"]
+bg_color = Color(0.27058825, 0.27058825, 0.27058825, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jea5x"]
+bg_color = Color(0.12156863, 0.12156863, 0.12156863, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8cyih"]
+bg_color = Color(0.11, 0.11, 0.11, 1)
+
+[node name="BlueprintEditor" type="Control" unique_id=550192569 node_paths=PackedStringArray("Template", "GraphContainer", "FileButtonContainer")]
+layout_mode = 3
+anchor_right = 0.279
+anchor_bottom = 0.20400001
+offset_right = -1.3601074
+offset_bottom = -3.6400146
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ep150")
+Template = NodePath("VBoxContainer/GraphContainer/GraphEdit")
+GraphContainer = NodePath("VBoxContainer/GraphContainer")
+FileButtonContainer = NodePath("VBoxContainer/GraphContainer/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1228808710]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Panel" type="Panel" parent="VBoxContainer" unique_id=1170866644]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_152u6")
+
+[node name="LineTop" type="Panel" parent="VBoxContainer/Panel" unique_id=1933774606]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 0
+offset_top = 2.0
+offset_right = 1070.0
+offset_bottom = 4.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ep150")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Panel" unique_id=1139545931]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_bottom = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Panel/MarginContainer" unique_id=125100080]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LoadButton" type="Button" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1047310561]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+tooltip_text = "Load Blueprint"
+icon = ExtResource("2_8cyih")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="SaveResource" type="Button" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1314012582]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+tooltip_text = "Save Blueprint"
+icon = ExtResource("3_k4eq0")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1658563175]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_k4eq0")
+
+[node name="LineBottom" type="Panel" parent="VBoxContainer/Panel" unique_id=385107848]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 0
+offset_top = 32.0
+offset_right = 1070.0
+offset_bottom = 34.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ep150")
+
+[node name="GraphContainer" type="HSplitContainer" parent="VBoxContainer" unique_id=314726595]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+theme_override_styles/split_bar_background = SubResource("StyleBoxFlat_4fgf3")
+split_offsets = PackedInt32Array(250)
+split_offset = 250
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/GraphContainer" unique_id=1381450433]
+custom_minimum_size = Vector2(15, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jea5x")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/GraphContainer/PanelContainer" unique_id=1290618097]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 5
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/GraphContainer/PanelContainer/MarginContainer" unique_id=1459474772]
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/GraphContainer/PanelContainer/MarginContainer/ScrollContainer" unique_id=453914199]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GraphEdit" type="GraphEdit" parent="VBoxContainer/GraphContainer" unique_id=1631171643]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/grid_major = Color(1, 1, 1, 0.06666667)
+theme_override_colors/grid_minor = Color(0.55, 0.55, 0.55, 0.06666667)
+theme_override_styles/panel = SubResource("StyleBoxFlat_8cyih")
+snapping_enabled = false
+snapping_distance = 35
+right_disconnects = true
+connection_lines_curvature = 0.35
+connection_lines_thickness = 5.0
+minimap_enabled = false
+show_zoom_buttons = false
+show_minimap_button = false
+script = ExtResource("1_1pbds")
+NodeTemplate = ExtResource("2_152u6")
+InterfaceTemplate = ExtResource("6_bfk72")
+RedirectTemplate = ExtResource("7_v7kq3")
+CommentTemplate = ExtResource("8_4fgf3")
+
+[node name="PopupMenu" type="PopupMenu" parent="VBoxContainer/GraphContainer/GraphEdit" unique_id=990322085]
+oversampling_override = 1.0
+position = Vector2i(535, 280)
+size = Vector2i(151, 100)
+item_count = 3
+item_0/text = "Add Node"
+item_0/id = 0
+item_1/text = "Add Redirect"
+item_1/id = 2
+item_2/text = "Add Comment"
+item_2/id = 3
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=1830268341]
+title = "Open a File"
+file_mode = 0
+
+[connection signal="pressed" from="VBoxContainer/Panel/MarginContainer/HBoxContainer/LoadButton" to="." method="OpenFile"]
+[connection signal="pressed" from="VBoxContainer/Panel/MarginContainer/HBoxContainer/SaveResource" to="." method="SaveFile"]

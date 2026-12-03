@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://df2i30y5c2qg0"]
+
+[ext_resource type="Script" uid="uid://dyij31mvmikdy" path="res://addons/dcnlls/Src/Editor/InterfaceNode.cs" id="1_5ksan"]
+[ext_resource type="Texture2D" uid="uid://d2hebr27amhpt" path="res://addons/dcnlls/Data/Icons/Signals.svg" id="2_5ksan"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ksan"]
+bg_color = Color(0.7607843, 0.7607843, 0.7607843, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j0ike"]
+bg_color = Color(0.7607843, 0.7607843, 0.7607843, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.83, 0.7968, 0.498, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+corner_detail = 2
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w3mt8"]
+bg_color = Color(0.7607843, 0.7607843, 0.7607843, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hipo1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0n5gj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_s0yk6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hldkb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5ksan"]
+
+[node name="InterfaceNode" type="GraphNode" unique_id=1997281168 node_paths=PackedStringArray("LeftRect", "RightRect", "LeftLabel", "RightLabel")]
+custom_minimum_size = Vector2(0, 45)
+offset_right = 92.0
+offset_bottom = 55.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5ksan")
+theme_override_styles/panel_selected = SubResource("StyleBoxFlat_j0ike")
+theme_override_styles/panel_focus = SubResource("StyleBoxFlat_w3mt8")
+theme_override_styles/titlebar = SubResource("StyleBoxEmpty_hipo1")
+theme_override_styles/titlebar_selected = SubResource("StyleBoxEmpty_0n5gj")
+theme_override_styles/slot = SubResource("StyleBoxEmpty_s0yk6")
+theme_override_styles/slot_selected = SubResource("StyleBoxEmpty_hldkb")
+slot/0/left_enabled = false
+slot/0/left_type = 0
+slot/0/left_color = Color(1, 1, 1, 1)
+slot/0/left_icon = null
+slot/0/right_enabled = false
+slot/0/right_type = 0
+slot/0/right_color = Color(1, 1, 1, 1)
+slot/0/right_icon = null
+slot/0/draw_stylebox = true
+script = ExtResource("1_5ksan")
+LeftRect = NodePath("PortTemplate/LeftRect")
+RightRect = NodePath("PortTemplate/RightRect")
+LeftLabel = NodePath("PortTemplate/LeftLabel")
+RightLabel = NodePath("PortTemplate/RightLabel")
+PropertyColor = Color(0.37254903, 0.8509804, 0.37254903, 1)
+
+[node name="PortTemplate" type="HBoxContainer" parent="." unique_id=1683371108]
+layout_mode = 2
+
+[node name="LeftRect" type="ColorRect" parent="PortTemplate" unique_id=1684393613]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LeftTexture" type="TextureRect" parent="PortTemplate/LeftRect" unique_id=34515589]
+modulate = Color(0.08, 0.08, 0.08, 1)
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_5ksan")
+expand_mode = 4
+
+[node name="LeftLabel" type="Label" parent="PortTemplate" unique_id=1897251520]
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_colors/font_color = Color(0.09019608, 0.09019608, 0.09019608, 1)
+text = "Output"
+
+[node name="VSeparator" type="VSeparator" parent="PortTemplate" unique_id=1343793483]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 25
+theme_override_styles/separator = SubResource("StyleBoxEmpty_5ksan")
+
+[node name="RightLabel" type="Label" parent="PortTemplate" unique_id=1637790496]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_colors/font_color = Color(0.09019608, 0.09019608, 0.09019608, 1)
+text = "Input"
+
+[node name="RightRect" type="ColorRect" parent="PortTemplate" unique_id=1799579046]
+visible = false
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="RightTexture" type="TextureRect" parent="PortTemplate/RightRect" unique_id=703583191]
+modulate = Color(0.08, 0.08, 0.08, 1)
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_5ksan")
+expand_mode = 4

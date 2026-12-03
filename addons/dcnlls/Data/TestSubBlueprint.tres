@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="Blueprint" format=3 uid="uid://chrutppkyqcsc"]
+
+[ext_resource type="Script" uid="uid://cvvn40maj3ai4" path="res://addons/dcnlls/Src/Logic/Blueprints/Transient/CommentNodeTransientData.cs" id="1_dmof8"]
+[ext_resource type="Script" uid="uid://bmvdkp38gliof" path="res://addons/dcnlls/Src/Logic/Blueprints/Interface/InterfaceEvent.cs" id="2_ocxrj"]
+[ext_resource type="Script" uid="uid://dur633ohgiqvi" path="res://addons/dcnlls/Src/Logic/Blueprints/Interface/InterfaceProperty.cs" id="3_i14rc"]
+[ext_resource type="Script" uid="uid://dypfrbhf8atmi" path="res://addons/dcnlls/Src/Logic/Blueprints/Transient/TransientNodeData.cs" id="4_sdgy7"]
+[ext_resource type="Script" uid="uid://dg8hd2wb2kvm" path="res://addons/dcnlls/Src/Logic/Blueprints/Entities/InterfaceEntity.cs" id="5_7iera"]
+[ext_resource type="Script" uid="uid://xfpcak82ry28" path="res://addons/dcnlls/Src/Logic/Blueprints/Interface/InterfaceItem.cs" id="6_7iera"]
+[ext_resource type="Script" uid="uid://dsgamuue6nq7u" path="res://addons/dcnlls/Src/Logic/Blueprints/Blueprint.cs" id="6_fpin6"]
+[ext_resource type="Script" uid="uid://c1xiume4jpdkc" path="res://addons/dcnlls/Src/Logic/Blueprints/Connections/PropertyConnection.cs" id="8_fpin6"]
+
+[sub_resource type="Resource" id="Resource_oo0xq"]
+script = ExtResource("4_sdgy7")
+Position = Vector2(58.461536, 118.69464)
+
+[sub_resource type="Resource" id="Resource_6d6g5"]
+script = ExtResource("6_7iera")
+InterfaceName = &"Interface0"
+DefaultValue = null
+TransientData = SubResource("Resource_oo0xq")
+
+[sub_resource type="Resource" id="Resource_wj28y"]
+script = ExtResource("4_sdgy7")
+Position = Vector2(49.375294, 181.01398)
+
+[sub_resource type="Resource" id="Resource_5n1n1"]
+script = ExtResource("6_7iera")
+InterfaceName = &"Interface1"
+Kind = 2
+DefaultValue = null
+TransientData = SubResource("Resource_wj28y")
+ExpectedRealm = 1
+
+[sub_resource type="Resource" id="Resource_1qiu6"]
+script = ExtResource("4_sdgy7")
+Position = Vector2(387.97202, 111.60839)
+
+[sub_resource type="Resource" id="Resource_efrg0"]
+script = ExtResource("6_7iera")
+InterfaceName = &"Interface2"
+Direction = 1
+DefaultValue = null
+TransientData = SubResource("Resource_1qiu6")
+
+[sub_resource type="Resource" id="Resource_fpin6"]
+script = ExtResource("4_sdgy7")
+Position = Vector2(386.9582, 172.06209)
+
+[sub_resource type="Resource" id="Resource_bxj2k"]
+script = ExtResource("6_7iera")
+InterfaceName = &"Interface3"
+Kind = 2
+Direction = 1
+DefaultValue = null
+TransientData = SubResource("Resource_fpin6")
+ExpectedRealm = 2
+
+[sub_resource type="Resource" id="Resource_j5thq"]
+script = ExtResource("4_sdgy7")
+
+[sub_resource type="Resource" id="Resource_letfm"]
+script = ExtResource("5_7iera")
+InterfaceItems = [SubResource("Resource_6d6g5"), SubResource("Resource_5n1n1"), SubResource("Resource_efrg0"), SubResource("Resource_bxj2k")]
+Realm = 2
+TransientData = SubResource("Resource_j5thq")
+Identifier = 2399703116
+
+[sub_resource type="Resource" id="Resource_q73es"]
+script = ExtResource("8_fpin6")
+SourceId = 2399703116
+TargetId = 2399703116
+SourceName = "Interface0"
+TargetName = "Interface2"
+
+[sub_resource type="Resource" id="Resource_85xsw"]
+script = ExtResource("4_sdgy7")
+Position = Vector2(-138.95352, -7.347534)
+Zoom = 0.82644594
+
+[resource]
+script = ExtResource("6_fpin6")
+Flags = 1
+PropertyConnections = [SubResource("Resource_q73es")]
+InterfaceEntity = SubResource("Resource_letfm")
+TransientData = SubResource("Resource_85xsw")
+Identifier = 2982413503
+metadata/_custom_type_script = "uid://dsgamuue6nq7u"

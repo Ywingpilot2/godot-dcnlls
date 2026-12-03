@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="Blueprint" format=3 uid="uid://lnaymwk3j7t6"]
+
+[ext_resource type="Script" uid="uid://cvvn40maj3ai4" path="res://addons/dcnlls/Src/Logic/Blueprints/Transient/CommentNodeTransientData.cs" id="1_ht2i8"]
+[ext_resource type="Script" uid="uid://bmvdkp38gliof" path="res://addons/dcnlls/Src/Logic/Blueprints/Interface/InterfaceEvent.cs" id="2_q1x0m"]
+[ext_resource type="Script" uid="uid://dur633ohgiqvi" path="res://addons/dcnlls/Src/Logic/Blueprints/Interface/InterfaceProperty.cs" id="3_r2dco"]
+[ext_resource type="Script" uid="uid://dypfrbhf8atmi" path="res://addons/dcnlls/Src/Logic/Blueprints/Transient/TransientNodeData.cs" id="4_bsigt"]
+[ext_resource type="Script" uid="uid://dg8hd2wb2kvm" path="res://addons/dcnlls/Src/Logic/Blueprints/Entities/InterfaceEntity.cs" id="5_1ew46"]
+[ext_resource type="Resource" uid="uid://chrutppkyqcsc" path="res://addons/dcnlls/Data/TestSubBlueprint.tres" id="6_1a3mc"]
+[ext_resource type="Script" uid="uid://se5do6jrjqqn" path="res://addons/dcnlls/Src/Logic/Blueprints/Entities/Logic/Reference/BlueprintReferenceEntity.cs" id="6_5tijx"]
+[ext_resource type="Script" uid="uid://dsgamuue6nq7u" path="res://addons/dcnlls/Src/Logic/Blueprints/Blueprint.cs" id="8_ht2i8"]
+
+[sub_resource type="Resource" id="Resource_0sy13"]
+script = ExtResource("4_bsigt")
+
+[sub_resource type="Resource" id="Resource_5tijx"]
+script = ExtResource("5_1ew46")
+Realm = 2
+TransientData = SubResource("Resource_0sy13")
+Identifier = 3032474514
+
+[sub_resource type="Resource" id="Resource_q1x0m"]
+script = ExtResource("4_bsigt")
+Position = Vector2(380.6865, 132.57622)
+
+[sub_resource type="Resource" id="Resource_r2dco"]
+script = ExtResource("6_5tijx")
+Blueprint = ExtResource("6_1a3mc")
+Scale = Vector3(1, 1, 1)
+TransientData = SubResource("Resource_q1x0m")
+Identifier = 2694767957
+
+[sub_resource type="Resource" id="Resource_1a3mc"]
+script = ExtResource("4_bsigt")
+Position = Vector2(258.26825, 98.92476)
+Zoom = 1.2099999
+
+[resource]
+script = ExtResource("8_ht2i8")
+Flags = 1
+InterfaceEntity = SubResource("Resource_5tijx")
+Objects = [SubResource("Resource_r2dco")]
+TransientData = SubResource("Resource_1a3mc")
+Identifier = 2994820906
+metadata/_custom_type_script = "uid://dsgamuue6nq7u"

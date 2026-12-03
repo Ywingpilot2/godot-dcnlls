@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://c0qqqrdgf1b1e"]
+
+[ext_resource type="Script" uid="uid://dfxwjknb1gt2p" path="res://addons/dcnlls/Src/Editor/CommentNode.cs" id="1_vg86g"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_he85b"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vg86g"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.83137256, 0.79607844, 0.49803922, 1)
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3jlhk"]
+bg_color = Color(0.24705882, 0.24705882, 0.24705882, 1)
+border_blend = true
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m2qwv"]
+bg_color = Color(0.24705882, 0.24705882, 0.24705882, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_color = Color(0.83137256, 0.79607844, 0.49803922, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+
+[node name="CommentNode" type="GraphFrame" unique_id=1092862483]
+offset_right = 400.0
+offset_bottom = 250.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_he85b")
+theme_override_styles/panel_selected = SubResource("StyleBoxFlat_vg86g")
+theme_override_styles/titlebar = SubResource("StyleBoxFlat_3jlhk")
+theme_override_styles/titlebar_selected = SubResource("StyleBoxFlat_m2qwv")
+autoshrink_enabled = false
+tint_color_enabled = true
+tint_color = Color(0.24313726, 0.5019608, 0.29411766, 1)
+script = ExtResource("1_vg86g")
