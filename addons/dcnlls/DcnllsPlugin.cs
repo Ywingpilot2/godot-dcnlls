@@ -3,7 +3,6 @@ using DCNLLS.Developer;
 using DCNLLS.Editor;
 using DCNLLS.Levels;
 using DCNLLS.Logic.Blueprints.Export;
-using DCNLLS.Metadata;
 using DCNLLS.Networking.LobbyManagement;
 using DCNLLS.ProfileOptions;
 using DCNLLS.VersionControl;
@@ -98,21 +97,6 @@ public partial class DcnllsPlugin : EditorPlugin
 			{"hint_string", "*.tres"}
 		});
 		
-		// MetaDatabase
-		if (!ProjectSettings.HasSetting(MetaDataManager.METADATA_GROUPS_PATH))
-		{
-			ProjectSettings.SetSetting(MetaDataManager.METADATA_GROUPS_PATH, "Res://");
-		}
-		ProjectSettings.SetInitialValue(MetaDataManager.METADATA_GROUPS_PATH, "Res://");
-		ProjectSettings.SetAsBasic(MetaDataManager.METADATA_GROUPS_PATH, true);
-		ProjectSettings.AddPropertyInfo(new Dictionary
-		{
-			{"name", MetaDataManager.METADATA_GROUPS_PATH},
-			{"type", (int)Variant.Type.String},
-			{"hint", (int)PropertyHint.File},
-			{"hint_string", "*.tres"}
-		});
-		
 		// Autotest database
 		if (!ProjectSettings.HasSetting(DeveloperConsole.TEST_DATABASE_PATH))
 		{
@@ -135,7 +119,6 @@ public partial class DcnllsPlugin : EditorPlugin
 		AddAutoloadSingleton("LobbySingleton", "res://addons/dcnlls/Src/Networking/LobbyManagement/Lobby.cs");
 		AddAutoloadSingleton("ProfileOptionsSingleton", "res://addons/dcnlls/Src/ProfileOptions/ProfileOptionsManager.cs");
 		AddAutoloadSingleton("CursorManagerSingleton", "res://addons/dcnlls/Src/UX/CursorManager.cs");
-		AddAutoloadSingleton("MetaDataManagerSingleton", "res://addons/dcnlls/Src/Metadata/MetaDataManager.cs");
 		
 		AddCustomType("LevelRoot", "Node", GD.Load<Script>("res://addons/dcnlls/Src/Levels/LevelRoot.cs"), GD.Load<Texture2D>("res://addons/dcnlls/Data/Icons/house.svg"));
 		AddCustomType("LoadMaster", "Node", GD.Load<Script>("res://addons/dcnlls/Src/Levels/LoadMaster.cs"), GD.Load<Texture2D>("res://addons/dcnlls/Data/Icons/load-master.svg"));
