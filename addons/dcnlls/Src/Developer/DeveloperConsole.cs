@@ -26,7 +26,7 @@ public partial class DeveloperConsole : Node
     public static DeveloperConsole Instance { get; private set; }
     public LogLevelFlags LogLevels { get; set; } = LogLevelFlags.Debug;
 
-    public TestCaseDatabase TestCaseDatabase { get; private set; } = ResourceLoader.Load<TestCaseDatabase>(ProjectSettings.GetSetting(TEST_DATABASE_PATH, "Res://").AsString());
+    public TestCaseDatabase? TestCaseDatabase { get; private set; }
     
     public enum LogLevelFlags
     {
@@ -545,7 +545,13 @@ public partial class DeveloperConsole : Node
     public override void _EnterTree()
     {
         Instance = this;
-        TestCaseDatabase.Setup();
+
+        string testDbPath = ProjectSettings.GetSetting(TEST_DATABASE_PATH, "Res://").AsString();
+        if (ResourceLoader.Exists(testDbPath))
+        {
+            TestCaseDatabase = ResourceLoader.Load<TestCaseDatabase>(testDbPath);
+            TestCaseDatabase.Setup();
+        }
         
         RegisterCommand("help", Callable.From(HelpCommand));
         RegisterCommand(this, PropertyName.Cheats);
