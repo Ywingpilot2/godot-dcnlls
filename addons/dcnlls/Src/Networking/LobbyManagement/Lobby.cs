@@ -17,6 +17,7 @@ public partial class Lobby : Node
     public const string SETTINGS_PATH = "addons/dcnlls/lobby";
     public const string LOADING_SCENE_PATH = $"{SETTINGS_PATH}/loading_scene";
     public const string BOT_NAMES_PATH = $"{SETTINGS_PATH}/bot_names";
+    public const string DEFAULT_LEVEL_PATH = $"{SETTINGS_PATH}/default_level";
 
     public static Lobby Instance { get; private set; } = null!;
     
@@ -215,7 +216,7 @@ public partial class Lobby : Node
     /// <summary>
     /// The ID of the default level to load. Used for when errors occur.
     /// </summary>
-    public const string DEFAULT_LEVEL_ID = "Frontend";
+    public static string DefaultLevelId = ProjectSettings.GetSetting(DEFAULT_LEVEL_PATH).AsString();
     
     private readonly NativeDictionary<uint, PlayerInfo> _playerInfos = new NativeDictionary<uint, PlayerInfo>();
     
@@ -941,9 +942,9 @@ public partial class Lobby : Node
         }
 
         Instance.EmitSignalLobbyLeft();
-        if (defaultLevel && Instance.LevelManager.LoadedLevelInfo?.LevelId != DEFAULT_LEVEL_ID)
+        if (defaultLevel && Instance.LevelManager.LoadedLevelInfo?.LevelId != DefaultLevelId)
         {
-            Instance.CallDeferred(MethodName.LoadGame, new LoadLevelInfo(DEFAULT_LEVEL_ID));
+            Instance.CallDeferred(MethodName.LoadGame, new LoadLevelInfo(DefaultLevelId));
         }
     }
 
@@ -1398,7 +1399,7 @@ public partial class Lobby : Node
         if (LevelManager.LoadedLevelInfo != null) 
             LoadGame(LevelManager.LoadedLevelInfo);
         else
-            LoadGame(DEFAULT_LEVEL_ID);
+            LoadGame(DefaultLevelId);
     }
 
     /// <summary>
@@ -1436,6 +1437,11 @@ public partial class Lobby : Node
 
     private void LoadLevel(LoadLevelInfo loadInfo)
     {
+        if (loadInfo.LevelId == DefaultLevelId && LevelManager.GetLevelInfo(loadInfo.LevelId) == null)
+        {
+            GD.PrintErr($"{loadInfo.LevelId} does not exist. Make sure your Default Level project setting is set to a level that exists in the LevelDatabase.");
+        }
+        
         GetTree().Root.PropagateNotification(CLIENT_ABOUT_TO_LOAD);
         
         LevelManager.LoadedLevelInfo = loadInfo;

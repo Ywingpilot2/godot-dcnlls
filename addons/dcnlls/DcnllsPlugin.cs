@@ -36,6 +36,19 @@ public partial class DcnllsPlugin : EditorPlugin
 			{"hint_string", "*.tscn"}
 		});
 		
+		// Default Level Id
+		if (!ProjectSettings.HasSetting(Lobby.DEFAULT_LEVEL_PATH))
+		{
+			ProjectSettings.SetSetting(Lobby.DEFAULT_LEVEL_PATH, "Frontend");
+		}
+		ProjectSettings.SetInitialValue(Lobby.DEFAULT_LEVEL_PATH, "Frontend");
+		ProjectSettings.SetAsBasic(Lobby.DEFAULT_LEVEL_PATH, true);
+		ProjectSettings.AddPropertyInfo(new Dictionary
+		{
+			{"name", Lobby.DEFAULT_LEVEL_PATH},
+			{"type", (int)Variant.Type.String},
+		});
+		
 		// Bot names
 		if (!ProjectSettings.HasSetting(Lobby.BOT_NAMES_PATH))
 		{
