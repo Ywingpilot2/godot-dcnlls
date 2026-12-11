@@ -11,6 +11,11 @@ namespace DCNLLS.Networking.LobbyManagement.Room;
 
 public partial class SteamLobbyRoom : BaseLobbyRoom
 {
+    /// <summary>
+    /// The Steam AppId
+    /// </summary>
+    public const int APP_ID = 480;
+
     public SteamMultiplayerPeer? Peer { get; private set; }
     public Steam.LobbyType LobbyType { get; set; } = Steam.LobbyType.FriendsOnly;
     public int MaxMembers { get; set; } = 12;
@@ -28,7 +33,7 @@ public partial class SteamLobbyRoom : BaseLobbyRoom
         if (!OS.HasEnvironment("DCNLLS_STEAM_RUNTIME") && !OS.HasFeature("steam"))
             return;
         
-        Dictionary dict = Steam.Instance.SteamInitEx(480);
+        Dictionary dict = Steam.Instance.SteamInitEx(APP_ID);
         DeveloperConsole.PrintInfo($"Initialized steam, response: {dict}");
         bool running = Steam.Instance.IsSteamRunning();
         if (!running)

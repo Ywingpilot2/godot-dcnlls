@@ -198,11 +198,6 @@ public partial class Lobby : Node
     #endregion
     
     /// <summary>
-    /// The Steam AppId
-    /// </summary>
-    public const int APP_ID = 480;
-    
-    /// <summary>
     /// The maximum number of players which can be connected to the server
     /// </summary>
     public const int MAX_CONNECTIONS = 16;
@@ -496,12 +491,6 @@ public partial class Lobby : Node
     #endregion
 
     #region Logic
-
-    static Lobby()
-    {
-        OS.SetEnvironment("SteamAppId", APP_ID.ToString());
-        OS.SetEnvironment("SteamGameId", APP_ID.ToString());
-    }
 
     public override void _EnterTree()
     {
