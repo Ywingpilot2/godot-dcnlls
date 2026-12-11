@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LevelManager" format=3 uid="uid://b6oi6g3x317t"]
+
+[ext_resource type="Script" uid="uid://dyuw8romqaams" path="res://addons/dcnlls/Src/Levels/Info/LevelInfo.cs" id="1_lvspr"]
+[ext_resource type="Script" uid="uid://dequjjdlvlcib" path="res://addons/dcnlls/Src/Levels/LevelManager.cs" id="2_gfa51"]
+
+[sub_resource type="Resource" id="Resource_610t0"]
+script = ExtResource("1_lvspr")
+LevelId = "EmptyLevel"
+LevelName = "Empty Level"
+LevelDescription = "A flat open empty level, with a small controllable box"
+LevelScenePath = "uid://3alolqev8t1i"
+metadata/_custom_type_script = "uid://dyuw8romqaams"
+
+[resource]
+script = ExtResource("2_gfa51")
+LevelInfos = Array[ExtResource("1_lvspr")]([SubResource("Resource_610t0")])
+metadata/_custom_type_script = "uid://dequjjdlvlcib"

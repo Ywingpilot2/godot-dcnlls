@@ -8,6 +8,12 @@
 
 config_version=5
 
+[addons]
+
+dcnlls/levels/level_manager="uid://b6oi6g3x317t"
+dcnlls/profiles/database="uid://dbsnnlb45utc"
+dcnlls/lobby/default_level="EmptyLevel"
+
 [animation]
 
 compatibility/default_parent_skeleton_in_mesh_instance_3d=true
@@ -15,7 +21,10 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="DCNLLS"
+run/main_scene="uid://cswc6dyqx87jt"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/show_image=false
 config/icon="res://icon.svg"
 
 [autoload]
@@ -27,6 +36,11 @@ NutSingleton="*uid://u2y3bjomi0be"
 LobbySingleton="*uid://3vcvhkd5qpgk"
 ProfileOptionsSingleton="*uid://df5266bdxj3wq"
 CursorManagerSingleton="*uid://cadcd60tft7tn"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
 
 [dotnet]
 

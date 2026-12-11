@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://cswc6dyqx87jt"]
+
+[ext_resource type="Script" uid="uid://g5qo85hifntw" path="res://addons/dcnlls/Src/Levels/LevelRoot.cs" id="1_e6gah"]
+[ext_resource type="Script" uid="uid://dwu2t236ubu35" path="res://addons/dcnlls/Src/Levels/LoadMaster.cs" id="2_jqrx4"]
+[ext_resource type="Script" uid="uid://dpvfoy0y5cgxp" path="res://addons/dcnlls/Src/Levels/Info/LoadLevelInfo.cs" id="3_ilovr"]
+[ext_resource type="Script" uid="uid://d3jechore6i8e" path="res://addons/dcnlls/Src/Logic/Blueprints/BlueprintComponent.cs" id="4_jqrx4"]
+[ext_resource type="Texture2D" uid="uid://crtuhpg6r2sxs" path="res://example/Data/Art/GUI/Godot/logo_vertical_monochrome_dark.png" id="5_6wlhf"]
+[ext_resource type="Resource" uid="uid://bmcr6tlbvwenn" path="res://example/Data/Level/Root/IntroBlueprint.tres" id="5_63708"]
+[ext_resource type="Texture2D" uid="uid://sm0je6osfctt" path="res://example/Data/Art/GUI/amateurlurker/eyes.png" id="5_ilovr"]
+[ext_resource type="Texture2D" uid="uid://cgpwrf8f0dr6y" path="res://example/Data/Art/GUI/amateurlurker/really_nice_cat.png" id="5_p3amk"]
+
+[sub_resource type="Resource" id="Resource_jqrx4"]
+script = ExtResource("3_ilovr")
+LevelId = "EmptyLevel"
+WaitForServer = false
+metadata/_custom_type_script = "uid://dpvfoy0y5cgxp"
+
+[node name="Root" type="Node" unique_id=1553705525]
+editor_description = "Used to tell when the scene has fully finished loading via OnGameLoaded."
+script = ExtResource("1_e6gah")
+metadata/_custom_type_script = "uid://g5qo85hifntw"
+
+[node name="LoadMaster" type="Node" parent="." unique_id=1252003928]
+editor_description = "Instructs the Lobby to load EmptyLevel. It will not factor whether the server, host player, has loaded."
+script = ExtResource("2_jqrx4")
+AutoLoadSelected = false
+DefaultLevelId = "EmptyLevel"
+OverrideLoadInfo = SubResource("Resource_jqrx4")
+metadata/_custom_type_script = "uid://dwu2t236ubu35"
+
+[node name="BlueprintComponent" type="Node" parent="." unique_id=275139235]
+editor_description = "This node allows Blueprints to interface with the SceneTree. This blueprint specifically handles the logic for showing the intro screen."
+script = ExtResource("4_jqrx4")
+SourceBlueprint = ExtResource("5_63708")
+metadata/_custom_type_script = "uid://d3jechore6i8e"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=660757286]
+layer = 10
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1169390787]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03137255, 0.03137255, 0.03137255, 1)
+
+[node name="GodotLogo" type="TextureRect" parent="CanvasLayer/ColorRect" unique_id=12793795]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -296.5
+offset_top = -343.0
+offset_right = 296.5
+offset_bottom = 343.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_6wlhf")
+expand_mode = 1
+
+[node name="MiaowLogo" type="TextureRect" parent="CanvasLayer/ColorRect" unique_id=1955475729]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_p3amk")
+
+[node name="Eyes" type="TextureRect" parent="CanvasLayer/ColorRect" unique_id=572059174]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_ilovr")
+
+[connection signal="OnGameLoaded" from="." to="LoadMaster" method="BeginLoad" flags=3]
+[connection signal="OnGameLoaded" from="." to="BlueprintComponent" method="PushInputEvent" binds= [&"BeginIntro"]]
+[connection signal="LevelLoadingFinished" from="LoadMaster" to="BlueprintComponent" method="PushInputEvent" binds= [&"LoadFinished"]]

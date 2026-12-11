@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://3alolqev8t1i"]
+
+[ext_resource type="Script" uid="uid://g5qo85hifntw" path="res://addons/dcnlls/Src/Levels/LevelRoot.cs" id="1_u66em"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u66em"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_6xdev"]
+sky_material = SubResource("ProceduralSkyMaterial_u66em")
+
+[sub_resource type="Environment" id="Environment_0w4qt"]
+background_mode = 2
+sky = SubResource("Sky_6xdev")
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4ir8f"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4ir8f"]
+
+[node name="EmptyLevelRoot" type="Node" unique_id=1888591126]
+editor_description = "This is the root of the level. There can only ever be 1 level root at runtime, and it is always the first scene loaded in the level loading process."
+script = ExtResource("1_u66em")
+metadata/_custom_type_script = "uid://g5qo85hifntw"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1733374766]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=831313460]
+environment = SubResource("Environment_0w4qt")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=449668531]
+use_collision = true
+size = Vector3(500, 1, 500)
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1946587776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2658153, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=532181372]
+shape = SubResource("BoxShape3D_4ir8f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D/CollisionShape3D" unique_id=13506808]
+mesh = SubResource("BoxMesh_4ir8f")
+skeleton = NodePath("../..")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=918353876]
+transform = Transform3D(-1, 1.7763568e-15, -8.742278e-08, -2.262668e-08, 0.9659259, 0.25881907, 8.444392e-08, 0.25881907, -0.9659258, 0, 2.548028, -6.1567955)

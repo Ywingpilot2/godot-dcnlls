@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://dbsnnlb45utc"]
+
+[ext_resource type="Script" uid="uid://be7qfq2x6qpjt" path="res://addons/dcnlls/Src/ProfileOptions/BaseProfileOptions.cs" id="1_secgg"]
+[ext_resource type="Script" uid="uid://bdjy31g6qx6or" path="res://addons/dcnlls/Src/ProfileOptions/ProfileOptionDatabase.cs" id="2_ctivk"]
+[ext_resource type="Script" uid="uid://w5jp5p31cwyp" path="res://addons/dcnlls/Src/ProfileOptions/DisplayProfileOptions.cs" id="2_w8jus"]
+[ext_resource type="Script" uid="uid://4e1athwjmvcf" path="res://addons/dcnlls/Src/ProfileOptions/GameProfileOptions.cs" id="3_5c6u5"]
+[ext_resource type="Script" uid="uid://dqyi43b75cjb2" path="res://addons/dcnlls/Src/ProfileOptions/GraphicsProfileOptions.cs" id="4_qy5to"]
+
+[sub_resource type="Resource" id="Resource_dlkj8"]
+script = ExtResource("2_w8jus")
+metadata/_custom_type_script = "uid://w5jp5p31cwyp"
+
+[sub_resource type="Resource" id="Resource_w8jus"]
+script = ExtResource("3_5c6u5")
+metadata/_custom_type_script = "uid://4e1athwjmvcf"
+
+[sub_resource type="Resource" id="Resource_5c6u5"]
+script = ExtResource("4_qy5to")
+metadata/_custom_type_script = "uid://dqyi43b75cjb2"
+
+[resource]
+script = ExtResource("2_ctivk")
+Settings = Array[ExtResource("1_secgg")]([SubResource("Resource_dlkj8"), SubResource("Resource_w8jus"), SubResource("Resource_5c6u5")])
+metadata/_custom_type_script = "uid://bdjy31g6qx6or"
